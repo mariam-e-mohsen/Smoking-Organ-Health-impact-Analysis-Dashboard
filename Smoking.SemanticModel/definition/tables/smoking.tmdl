@@ -1,0 +1,126 @@
+table smoking
+	lineageTag: 49e7fdfa-234b-4ea4-bfb1-a37dfe25d4ca
+
+	column Patient_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ab2a0ee6-51b2-4851-9ce3-a79bb155c656
+		summarizeBy: count
+		sourceColumn: Patient_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cea434c-f3f5-4e80-ac19-d9bac0cdb06d
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 4a468d14-d11b-4b91-b588-862a544a1376
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Smoking_Status
+		dataType: string
+		lineageTag: 92342017-b5c7-4539-87e2-1a82a6f99451
+		summarizeBy: none
+		sourceColumn: Smoking_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Years_of_Smoking
+		dataType: int64
+		formatString: 0
+		lineageTag: d336a305-4cbf-4e44-be6b-a64c9b2a5428
+		summarizeBy: sum
+		sourceColumn: Years_of_Smoking
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cigarettes_Per_Day
+		dataType: int64
+		formatString: 0
+		lineageTag: d03da315-725c-4102-b22c-6c89217c02ed
+		summarizeBy: sum
+		sourceColumn: Cigarettes_Per_Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organ
+		dataType: string
+		lineageTag: 13b0bcf9-03eb-4c36-b635-bc364c20d1ed
+		summarizeBy: none
+		sourceColumn: Organ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Organ_Condition
+		dataType: string
+		lineageTag: e4bd7f84-cbe9-455c-9b46-76742ac4aa7a
+		summarizeBy: none
+		sourceColumn: Organ_Condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column BMI
+		dataType: double
+		lineageTag: 6af45c77-64e5-4fe2-ae01-428d427487a3
+		summarizeBy: sum
+		sourceColumn: BMI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BP_Risk
+		dataType: string
+		lineageTag: 74c98d41-0b35-45d6-a359-0e08dae947cd
+		summarizeBy: none
+		sourceColumn: BP_Risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cholesterol_Level
+		dataType: double
+		lineageTag: c43750c1-5671-4939-9841-16ecf1108335
+		summarizeBy: sum
+		sourceColumn: Cholesterol_Level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Family_History_Risk
+		dataType: string
+		lineageTag: 05d842c0-b592-4ff5-8d76-e61b4ab03098
+		summarizeBy: none
+		sourceColumn: Family_History_Risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alcohol_Consumption
+		dataType: string
+		lineageTag: 6fd12d6f-d5d6-420e-bfba-6cb395164121
+		summarizeBy: none
+		sourceColumn: Alcohol_Consumption
+
+		annotation SummarizationSetBy = Automatic
+
+	partition smoking = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("STRAWBERRY-BOMB\SQLEXPRESS", "HC-Smoking"),
+				    dbo_smoking = Source{[Schema="dbo",Item="smoking"]}[Data]
+				in
+				    dbo_smoking
+
+	annotation PBI_ResultType = Table
+

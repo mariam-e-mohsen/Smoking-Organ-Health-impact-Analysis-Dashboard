@@ -1,0 +1,96 @@
+table -Measures
+	lineageTag: d98f8f61-d8c5-426f-b695-c3c975bf7f77
+
+	measure 'Sum of BMI average per Patient_ID' =
+			
+			AVERAGEX(
+				KEEPFILTERS(VALUES('smoking'[Patient_ID])),
+				CALCULATE(SUM('smoking'[BMI]))
+			)
+		lineageTag: 8cfc3446-4559-4cf3-bbab-a099ddd12e96
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "AveragePerCategory"
+				}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sum of Cholesterol_Level average per Patient_ID' =
+			
+			AVERAGEX(
+				KEEPFILTERS(VALUES('smoking'[Patient_ID])),
+				CALCULATE(SUM('smoking'[Cholesterol_Level]))
+			)
+		lineageTag: 650d3172-154d-4f77-923b-184fefbffb90
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "AveragePerCategory"
+				}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sum of Years_of_Smoking average per Patient_ID' =
+			
+			AVERAGEX(
+				KEEPFILTERS(VALUES('smoking'[Patient_ID])),
+				CALCULATE(SUM('smoking'[Years_of_Smoking]))
+			)
+		formatString: 0
+		lineageTag: 382a4e89-2e7f-4b50-8833-7ddfa7b283d6
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "AveragePerCategory"
+				}
+
+	measure 'Max BMI allowed' = 24.9
+		lineageTag: 3660ccf2-7a75-474f-bd12-4e80366e5104
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Damaged organ  patients' =
+			
+			CALCULATE(
+				COUNTA('smoking'[Organ_Condition]),
+				FILTER(smoking,'smoking'[Organ_Condition]= { "Damaged" }
+			))
+		formatString: 0
+		lineageTag: 4277a1ab-64ff-4c9a-86f0-61e27f886fac
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "FilteredMeasure"
+				}
+
+	measure 'Healthy organ patients' =
+			
+			CALCULATE(
+				COUNTA('smoking'[Organ_Condition]),
+				FILTER(smoking,'smoking'[Organ_Condition]= { "Healthy" }
+			))
+		formatString: 0
+		lineageTag: b9eb5e6a-abef-47ad-a960-d64cc2031fdb
+
+	column Column
+		formatString: 0
+		lineageTag: 7a50e49c-9a0d-4ed5-9cc8-11efa6b889c3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition -Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = bca91ef32b32466fb57d84cb5ae04093
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+
